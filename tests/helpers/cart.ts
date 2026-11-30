@@ -8,6 +8,13 @@ import { expect } from '../fixtures';
 
 // ---- Test data (from the test cases) ----
 export const GREY_JACKET = { path: '/products/grey-jacket', cartName: 'Grey jacket - Grey jacket', name: 'Grey jacket', price: 55 };
+export const BLACK_HEELS = {
+  path: '/products/black-heels',
+  cartName: 'Black heels - M / Red',
+  name: 'Black heels',
+  price: 45,
+  variantLabel: 'M / Red',
+};
 export const EMPTY_CART = 'It appears that your cart is currently empty!';
 export const gbp = (amount: number) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(amount);
 
@@ -38,6 +45,22 @@ export const cartPage = (page: Page, variantId: string) => {
     total: page.getByRole('heading', { name: 'Total £' }),
     update: page.getByRole('button', { name: 'Update' }),
     // The CHECK OUT button under the products; the header's 'Check Out' is a link, so the role tells them apart
+    checkOut: page.getByRole('button', { name: 'Check Out' }),
+  };
+};
+
+export const mixedCartPage = (page: Page) => {
+  const row = (cartName: string) => page.locator('#cart .row').filter({ has: page.getByRole('link', { name: cartName }) });
+  return {
+    heading: page.getByRole('heading', { name: 'My Cart' }),
+    rows: page.locator('#cart').getByRole('link', { name: 'x', exact: true }),
+    line: (cartName: string) => ({
+      productLink: page.getByRole('link', { name: cartName }),
+      qty: (variantId: string) => page.locator(`#cart #updates_${variantId}`),
+      total: row(cartName).locator('.total'),
+    }),
+    total: page.getByRole('heading', { name: 'Total £' }),
+    update: page.getByRole('button', { name: 'Update' }),
     checkOut: page.getByRole('button', { name: 'Check Out' }),
   };
 };
