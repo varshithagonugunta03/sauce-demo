@@ -14,8 +14,20 @@ export const gbp = (amount: number) => new Intl.NumberFormat('en-GB', { style: '
 // ---- Locators ----
 export const header = (page: Page) => ({
   checkOut: page.getByRole('link', { name: 'Check Out' }),
-  // PW-LOC-12: generated as getByRole('link', { name: 'My Cart (0)' }); the count varies, so any count matches
+  // Provided locator set: header cart count is the cart link whose accessible name is 'My Cart (n)'
   cart: page.getByRole('link', { name: /^My Cart \(\d+\)$/ }),
+  catalog: page.getByRole('link', { name: 'Catalog' }),
+});
+
+export const featuredTiles = (page: Page) => ({
+  greyJacket: page.getByRole('link', { name: 'Grey jacket Grey jacket £' }),
+  noirJacket: page.getByRole('link', { name: 'Noir jacket Noir jacket £' }),
+  stripedTop: page.getByRole('link', { name: 'Striped top Striped top £' }),
+});
+
+export const catalogPage = (page: Page) => ({
+  heading: page.getByRole('heading', { name: 'Products' }),
+  productTiles: page.getByRole('link').filter({ has: page.getByRole('heading', { level: 3 }) }),
 });
 
 export const productPage = (page: Page) => ({
