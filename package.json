@@ -1,0 +1,16 @@
+{
+  "name": "sauce-demo-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright end-to-end tests for https://sauce-demo.myshopify.com",
+  "scripts": {
+    "test": "playwright test",
+    "test:tc": "playwright test --grep",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

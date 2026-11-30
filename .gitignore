@@ -1,0 +1,13 @@
+.env
+# Saved browser sessions (cookies) - never commit
+.auth/
+
+# Node / Playwright output
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# playwright-cli snapshots and console logs (can contain page data such as emails)
+.playwright-cli/
