@@ -25,20 +25,20 @@ export const productPage = (page: Page) => ({
   soldOut: page.getByRole('button', { name: 'Sold Out' }),
 });
 
-export const cartPage = (page: Page, variantId: string) => {
-  const productLink = page.getByRole('link', { name: GREY_JACKET.cartName });
+export const cartPage = (page: Page, variantId: string, sectionScoped = false, productName = GREY_JACKET.name) => {
+  const cart = (sectionScoped ? page.locator('section#cart') : page.locator('#cart')).describe('Cart section');
+  const row = cart.locator('.row').filter({ hasText: productName }).describe(`${productName} cart row`);
+  const productLink = cart.getByRole('link', { name: GREY_JACKET.cartName }).describe('Grey jacket cart product link');
   return {
     productLink,
-    // Generated as locator('#cart #updates_611945025'): the id carries the variant id. Scoped to #cart because
-    // the hidden header cart panel has a second box with the same id.
-    qty: page.locator(`#cart #updates_${variantId}`),
-    // PW-LOC-16: generated as locator('div:nth-child(2) > .two.columns.total'); the cart rows are plain divs with
-    // no role, label or test id, so this anchors on the Grey jacket row and its "total" cell instead.
-    lineTotal: page.locator('#cart .row').filter({ has: productLink }).locator('.total'),
-    total: page.getByRole('heading', { name: 'Total £' }),
-    update: page.getByRole('button', { name: 'Update' }),
-    // The CHECK OUT button under the products; the header's 'Check Out' is a link, so the role tells them apart
-    checkOut: page.getByRole('button', { name: 'Check Out' }),
+    // The variant id carries the quantity selector; sectionScoped avoids hidden drawer duplicates on TC-01.
+    qty: (sectionScoped ? row.locator('input[id^="updates_"]') : cart.locator(`#updates_${variantId}`)).describe(`${productName} cart quantity input`),
+    // Cart rows are plain divs with no role, label or test id, so anchor the total on the product row.
+    lineTotal: row.locator('.total').describe(`${productName} cart line total`),
+    total: sectionScoped ? cart.locator('.cart.total') : page.getByRole('heading', { name: 'Total £' }),
+    update: sectionScoped ? cart.locator('#update') : page.getByRole('button', { name: 'Update' }),
+    // The cart-page CHECK OUT control is distinct from the header's Check Out link.
+    checkOut: sectionScoped ? cart.locator('#checkout') : page.getByRole('button', { name: 'Check Out' }),
   };
 };
 export type CartPage = ReturnType<typeof cartPage>;
